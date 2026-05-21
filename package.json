@@ -1,0 +1,47 @@
+{
+  "name": "tracefix",
+  "version": "0.1.0",
+  "description": "Diagnose broken Playwright tests from traces and reports.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "tracefix": "./bin/tracefix.js"
+  },
+  "scripts": {
+    "start": "node ./bin/tracefix.js",
+    "smoke": "node ./bin/tracefix.js fixtures/sample-trace.zip",
+    "smoke:dir": "node ./bin/tracefix.js fixtures",
+    "smoke:doctor": "node ./bin/tracefix.js doctor fixtures",
+    "smoke:github": "node ./bin/tracefix.js fixtures/sample-trace.zip --reporter github-comment",
+    "smoke:html": "node ./bin/tracefix.js fixtures/sample-trace.zip --html --output fixtures/report.html",
+    "smoke:json": "node ./bin/tracefix.js fixtures/sample-trace.zip --json",
+    "pack:dry": "npm pack --dry-run",
+    "prepublishOnly": "npm run smoke && npm run smoke:dir && npm run smoke:doctor && npm run smoke:github && npm run smoke:json && npm run smoke:html && npm run pack:dry"
+  },
+  "keywords": [
+    "playwright",
+    "trace",
+    "e2e",
+    "testing",
+    "debugging",
+    "flaky-tests",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "commander": "^14.0.2"
+  },
+  "devDependencies": {}
+}
